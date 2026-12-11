@@ -1,0 +1,433 @@
+% =====================================================================
+%  Documentation – Préparation FR DI Account Reconciliation
+%  Finance & Control
+%  Compiler avec pdfLaTeX (Overleaf : Menu > Compiler = pdfLaTeX)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Langue et police ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{\usepackage[english]{babel}}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\usepackage{amssymb}
+
+% ---------- Mise en page ----------
+\usepackage[a4paper,top=24mm,bottom=22mm,left=20mm,right=20mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{array,booktabs,colortbl,xltabular}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Couleurs (celles de l'outil) ----------
+\definecolor{navy}{HTML}{14305C}
+\definecolor{navy2}{HTML}{1F3A5F}
+\definecolor{accent}{HTML}{E53935}
+\definecolor{okgreen}{HTML}{2E7D32}
+\definecolor{lightbg}{HTML}{EEF3FB}
+\definecolor{rule}{HTML}{DBE3EE}
+\definecolor{grey}{HTML}{6B7280}
+
+% ---------- Titres ----------
+\titleformat{\section}
+  {\color{navy}\Large\bfseries}
+  {\colorbox{navy}{\parbox[c][1.1em][c]{1.6em}{\centering\color{white}\thesection}}}
+  {0.6em}{}[\vspace{2pt}{\color{rule}\titlerule[1pt]}]
+\titlespacing*{\section}{0pt}{8pt}{10pt}
+\titleformat{\subsection}{\color{navy2}\large\bfseries}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+% ---------- En-tête / pied de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{grey}Préparation FR DI Account Reconciliation}
+\fancyhead[R]{\small\color{grey}Documentation}
+\fancyfoot[L]{\small\color{grey}Finance \& Control}
+\fancyfoot[R]{\small\color{navy}\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rule}\leaders\hrule height \headrulewidth\hfill}}
+
+% ---------- Listes, légendes, paragraphes ----------
+\setlist{itemsep=2pt,topsep=4pt}
+\setlist[itemize]{label={\color{accent}\textbullet}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\captionsetup{font={small,it},labelfont={bf,color=navy},textfont={color=grey},skip=6pt}
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{rule}
+
+% ---------- Raccourcis ----------
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\hrow}{\rowcolor{navy2}}
+\newcommand{\hd}[1]{\textcolor{white}{\bfseries #1}}
+\newcommand{\fig}[3]{%
+  \begin{figure}[H]\centering
+  \fcolorbox{rule}{white}{\includegraphics[width=\dimexpr#2\linewidth-2\fboxsep-2\fboxrule\relax]{./#1}}
+  \caption{#3}\end{figure}}
+\newtcolorbox{cle}[1][]{enhanced,colback=lightbg,colframe=navy,boxrule=0pt,leftrule=3pt,
+  arc=2pt,left=8pt,right=8pt,top=6pt,bottom=6pt,fonttitle=\bfseries\color{navy},
+  coltitle=navy,colbacktitle=lightbg,title={#1},attach title to upper={\ :\ }}
+\newtcolorbox{attention}{enhanced,colback=accent!6,colframe=accent,boxrule=0pt,leftrule=3pt,
+  arc=2pt,left=8pt,right=8pt,top=6pt,bottom=6pt}
+\newcommand{\ko}{\textcolor{accent}{\bfseries KO}}
+\newcommand{\warn}{\textcolor{orange!85!black}{\bfseries WARNING}}
+
+% =====================================================================
+\begin{document}
+
+% ---------------------------- Page de garde ----------------------------
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-95mm]current page.north east);
+  \fill[accent] ([yshift=-95mm]current page.north west) rectangle ([yshift=-98mm]current page.north east);
+  \node[anchor=north west,text=white,font=\sffamily\small] at ([xshift=20mm,yshift=-18mm]current page.north west)
+    {Finance \& Control \textbullet\ Comptes de provisions 283xx};
+  \node[anchor=north west,text=white,font=\sffamily\bfseries,align=left] at ([xshift=20mm,yshift=-38mm]current page.north west)
+    {\fontsize{30}{36}\selectfont Préparation FR DI\\[4pt]\fontsize{30}{36}\selectfont Account Reconciliation};
+  \node[anchor=north west,text=white!85!navy,font=\sffamily\large] at ([xshift=20mm,yshift=-76mm]current page.north west)
+    {Documentation de l'outil -- version finale};
+\end{tikzpicture}
+
+\vspace*{95mm}
+
+\begin{minipage}{0.85\linewidth}
+\color{navy}\large
+Outil de préparation mensuelle des comptes de provisions 283xx : pivots, tableaux Account Reconciliation, mise à jour des GL et contrôle des paiements.
+\end{minipage}
+
+\vfill
+
+\begin{tcolorbox}[enhanced,colback=lightbg,colframe=lightbg,arc=3pt,left=10pt,right=10pt,top=8pt,bottom=8pt]
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}L{0.2\linewidth} L{0.22\linewidth} L{0.5\linewidth}@{}}
+{\color{navy}\bfseries Auteur} & {\color{navy}\bfseries Date} & {\color{navy}\bfseries Fichier de l'outil} \\
+Eya Lahouel & 11 décembre 2026 & \footnotesize\texttt{Preparation\_FR\_DI\_Account\_Reconciliation.html} \\
+\end{tabular}
+\end{tcolorbox}
+\end{titlepage}
+
+% ------------------------------- Sommaire -------------------------------
+{\hypersetup{linkcolor=navy}
+\renewcommand{\contentsname}{\color{navy}Sommaire}
+\tableofcontents}
+\thispagestyle{fancy}
+\newpage
+
+% =====================================================================
+\section{Objet de l'outil}
+
+L'outil prépare chaque mois le travail de la contrôleuse (Finance \& Control) sur les comptes de provisions 283xx : pivots, tableaux Account Reconciliation, mise à jour des GL et contrôle des paiements. Il prépare et contrôle, il ne paye rien et ne modifie aucun système : c'est la contrôleuse qui valide.
+
+C'est un seul fichier HTML qui s'ouvre dans Chrome ou Edge, sans installation ni connexion internet. Les fichiers restent sur l'ordinateur : rien n'est envoyé ailleurs.
+
+\subsection{Principe}
+
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw=navy2,fill=lightbg,rounded corners=3pt,minimum height=12mm,text width=28mm,align=center,font=\sffamily\small},
+  outb/.style={draw=okgreen,fill=okgreen!8,rounded corners=3pt,minimum height=12mm,text width=32mm,align=center,font=\sffamily\small},
+  arr/.style={-{Stealth[length=3mm]},thick,navy2}]
+  \node[box] (master) at (0,1.0) {\textbf{Master}\\ provisions du mois};
+  \node[box] (gl) at (0,-1.0) {\textbf{GL du compte}\\ ligne de chaque châssis};
+  \node[box,fill=navy2,text=white] (pivot) at (4.3,0) {\textbf{Pivot}\\ châssis et montants par ligne et année};
+  \node[box,draw=accent,fill=accent!8,text width=22mm] (valid) at (8.0,0) {\textbf{Validation}\\ du pivot};
+  \node[outb] (ar) at (12.3,1.1) {\textbf{Tableau Account Reconciliation}};
+  \node[outb] (glm) at (12.3,-1.1) {\textbf{GL mis à jour}\\ pour le mois suivant};
+  \draw[arr] (master.east) -- (pivot.north west);
+  \draw[arr] (gl.east) -- (pivot.south west);
+  \draw[arr] (pivot) -- (valid);
+  \draw[arr] (valid.east) -- (ar.west);
+  \draw[arr] (pivot.south) |- (glm.west) node[pos=0.75,below,font=\sffamily\scriptsize,text=grey] {mise à jour possible avant la validation};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item Le \textbf{Master} du fichier vierge donne, pour chaque compte, les châssis encore provisionnés et leur montant.
+  \item Le \textbf{GL} du compte dit sur quelle ligne (client, groupement, dealer) chaque châssis est rangé.
+  \item Le croisement des deux donne le \textbf{pivot} : par ligne, le nombre de châssis et le montant par année.
+  \item Une fois le pivot validé, l'outil calcule le \textbf{tableau Account Reconciliation} du compte, prêt à coller dans le fichier.
+  \item Il produit aussi le \textbf{GL mis à jour} pour le mois suivant (nouvelle colonne du mois, nouveaux châssis ajoutés).
+\end{enumerate}
+
+L'outil a deux parties : la partie 1, la préparation mensuelle (sections 2 à 8), et la partie 2, le contrôle d'une credit note avant paiement (section 9).
+
+% =====================================================================
+\section{Fichiers à fournir}
+
+On glisse chaque fichier dans son emplacement de l'écran « Fichiers du mois », puis on clique sur « Lancer la préparation ».
+
+\begin{xltabular}{\linewidth}{L{25mm} Y L{25mm} Y}
+\hrow \hd{Emplacement} & \hd{Fichier} & \hd{Statut} & \hd{Sert à} \\
+\endhead
+\textbf{RVX5A} & Archive ZIP du rapport mainframe (ou le .P0010 seul) & Obligatoire & Totaux IMPORTS, mouvements par compte, période \\ \hline
+\textbf{VD5A} & Mouvements du mois châssis par châssis : Excel, ou .TXT brut du siège (lignes « VD5A », sans en-tête) & Obligatoire & Nouveaux châssis, paiements, contrôle des mouvements \\ \hline
+\textbf{EXP100} & Export View INVOICED : camions facturés dans le mois & Obligatoire & Contrôle EXP100 $\leftrightarrow$ VD5A \\ \hline
+\textbf{Fichier vierge} & AAMM FR DI Account Reconciliation du mois (Master, Account Overview, onglet VD5A) & Facultatif & Totaux E/F/G/H par compte et Master. Sans lui, la mise à jour des GL marche déjà ; le tableau est calculé à la relance \\ \hline
+\textbf{Dossier GL} & Le dossier avec tous les GL 283xx BS Chassis (le compte doit figurer dans le nom du fichier) & Obligatoire & Rangement des châssis par ligne \\ \hline
+\textbf{Réconciliation M-1} & Account Reconciliation rempli du mois précédent & Facultatif, fortement conseillé & Colonne J (contrats), montants fixes par châssis, commentaires, ordre des lignes \\ \hline
+\textbf{Suivi BNS OTHER} & Fichier .xlsm, onglet « BD BNS OTH » & Facultatif & Concession officielle et statut de paiement des châssis du 28306 \\
+\end{xltabular}
+
+\begin{cle}[À savoir]
+Pour le mois M, il faut les GL remplis jusqu'à fin M-1. Par exemple, pour novembre : les GL remplis jusqu'à fin octobre.
+\end{cle}
+
+\fig{fichiers.png}{1}{Écran « Fichiers du mois » : chaque fichier chargé est marqué en vert avec son nom.}
+
+% =====================================================================
+\section{Déroulé mensuel}
+
+L'ordre compte : on corrige d'abord le pivot, puis on met à jour le GL, et on valide en dernier. Le tableau Account Reconciliation n'est calculé qu'à la validation, à partir du pivot final.
+
+\begin{enumerate}[label={\color{white}\bfseries\colorbox{navy}{\arabic*}},leftmargin=*,itemsep=5pt]
+  \item \textbf{Charger les fichiers et lancer.} L'onglet Synthèse montre les fichiers reconnus, la période lue et les GL trouvés.
+  \item \textbf{Vérifier le pivot de chaque compte} (onglet Pivots). Ranger les châssis « à choisir », c'est-à-dire les nouveaux du mois : accepter les propositions sûres, vérifier les propositions incertaines, corriger un châssis mal rangé.
+  \item \textbf{Mettre à jour le GL du compte} (bouton « Mettre à jour »). L'outil reprend vos choix du pivot.
+  \item \textbf{Valider le pivot.} L'outil reconstruit le pivot avec tous vos choix, calcule le tableau et vérifie que pivot et tableau ont le même nombre de châssis et le même montant.
+  \item \textbf{Recopier le tableau} (onglet Account Reconciliation) avec les boutons Copier C, Copier E:G, Copier J:L et Copier commentaires.
+  \item \textbf{Lire les contrôles} (onglet Contrôles) et traiter les \ko{} et les \warn.
+  \item \textbf{Exporter} le classeur de préparation et télécharger les GL mis à jour.
+\end{enumerate}
+
+\begin{attention}
+Pour changer un pivot déjà validé, cliquer sur « Annuler la validation » : le tableau disparaît. Après les changements, une nouvelle validation relance le calcul. Si un pivot est modifié après validation par un autre chemin, la validation est retirée d'office.
+\end{attention}
+
+\fig{calcul_ar.png}{0.92}{À la validation d'un pivot, l'outil reconstruit le pivot avec vos choix et calcule le tableau Account Reconciliation.}
+
+% =====================================================================
+\section{Pivots}
+
+Le pivot d'un compte reprend chaque châssis du Master avec son montant, et le range sur la ligne que le GL lui donne. Il affiche, par ligne, le nombre de châssis (« Somme de CountryCode ») et le montant par année. Le total du pivot doit égaler le total du Master et le H du fichier vierge (contrôle 7).
+
+\fig{pivot.png}{1}{Pivot du 28305 : nombre de châssis et montant par ligne et par année, contrôles 7, 8 et 9, châssis changés de ligne.}
+
+\subsection{Colonne de groupe du GL}
+L'outil lit la colonne « Account Reconciliation » du GL, ou à défaut « DEALER ». Pour les GL sans ces colonnes, une règle par compte est enregistrée dans Paramètres (ex. 28327 : colonne TITLE ; 28342 : GL non utilisé).
+
+\subsection{Nouveaux châssis (« à choisir »)}
+Un châssis du Master absent du GL n'a pas encore de ligne. L'outil propose une ligne d'après :
+\begin{itemize}
+  \item le client final ou le dealer déjà rangés ailleurs dans le GL ;
+  \item le code ou le nom du débiteur (Account Reconciliation M-1) ;
+  \item le montant, pour les comptes où la ligne dépend du montant (ex. ligne ELECTRIQUE à montant fixe).
+\end{itemize}
+Une proposition est \textbf{sûre} quand toutes les pistes donnent la même ligne, \textbf{incertaine} sinon. Les incertaines sont à vérifier une par une ; dans le GL mis à jour, elles sont marquées « To be checked ».
+
+\fig{nouveaux_chassis.png}{0.95}{Nouveaux châssis du mois : ligne proposée par l'outil, modifiable avant « Appliquer », puis « Valider ce pivot ».}
+
+\subsection{Règles permanentes de rangement}
+\begin{xltabular}{\linewidth}{L{28mm} Y}
+\hrow \hd{Compte} & \hd{Règle} \\
+\endhead
+28305 & Client final CLIENT EXEMPLE : toujours sur la ligne GROUPEMENT B \\ \hline
+28306 & Concessions ALPHA, BETA ou GAMMA : ligne ALPHA (ALPHA a racheté GAMMA) \\ \hline
+28306, 28313 & Les lignes GAMMA sont renommées ALPHA, y compris dans les choix déjà enregistrés \\ \hline
+28313 & Châssis électriques rangés par montant sur ELECTRIQUE, quel que soit le dealer (ex. ALPHA SUD $\rightarrow$ ELECTRIQUE) \\
+\end{xltabular}
+
+\begin{cle}[Vérifier un châssis à la main]
+Chercher le châssis dans le Master (compte, montant, dealer, client final), puis chercher son client final ou son dealer dans le GL pour voir sur quelle ligne ses autres châssis sont rangés. Ne jamais compter les châssis en filtrant le GL : il garde aussi les châssis déjà soldés.
+\end{cle}
+
+% =====================================================================
+\section{Account Reconciliation : calcul des colonnes}
+
+Le tableau d'un compte a une ligne par client ou groupement du pivot, dans l'ordre du fichier M-1. Les montants s'affichent en k€ comme dans le fichier vierge, mais sont copiés en euros exacts. Les valeurs entre parenthèses sont négatives.
+
+\begin{xltabular}{\linewidth}{L{16mm} L{38mm} Y}
+\hrow \hd{Colonne} & \hd{Contenu} & \hd{Calcul} \\
+\endhead
+\textbf{C} & Client / groupement & Nom de la ligne du GL, écrit comme dans l'Account Reconciliation M-1 \\ \hline
+\textbf{E} & Avant 2025 & Somme des montants Master des châssis de la ligne, années antérieures \\ \hline
+\textbf{F} & 2025 & Somme des montants 2025 \\ \hline
+\textbf{G} & 2026 & Somme des montants 2026 \\ \hline
+\textbf{H} & Total & E + F + G \\ \hline
+\textbf{J} & Engagement & Contrat repris de la colonne J du fichier M-1 (ex. « R\&M contracts in progress ») \\ \hline
+\textbf{K} & Nombre de châssis & Châssis réels de la ligne, toutes années (règle ci-dessous) \\ \hline
+\textbf{L} & Par châssis & Moyenne H / K, ou montant fixe repris du contrat ou du fichier M-1 \\ \hline
+\textbf{M} & Montant & K $\times$ L, ou montant du contrat pour un forfait \\ \hline
+\textbf{O} & Delta & H $-$ M, sur chaque ligne et chaque sous-ligne \\
+\end{xltabular}
+
+\begin{cle}[Règle de la colonne K]
+K = le nombre de châssis de la ligne dans le pivot, \textbf{toutes années} (2025 + 2026 + antérieures), en comptant les châssis dont le solde n'est pas nul. Par exemple, une ligne avec 30 châssis de 2025 et 90 de 2026 a K = 120.
+\end{cle}
+
+Trois cas font exception :
+\begin{itemize}
+  \item \textbf{Montant fixe par châssis} (groupements du 28305) : K = H $\div$ L, arrondi à l'unité.
+  \item \textbf{Ligne DUMMY} : K = 1, L = H.
+  \item \textbf{« Commitment on chassis invoiced »} (28330, 28335) : K = châssis $\times$ taux de transformation (repris du fichier M-1), donc un nombre décimal.
+\end{itemize}
+
+\subsection{Colonnes L et M selon le type de ligne}
+\begin{xltabular}{\linewidth}{Y L{42mm} L{40mm}}
+\hrow \hd{Type de ligne} & \hd{L} & \hd{M} \\
+\endhead
+Moyenne (pas de tarif au contrat) & H / K & H, donc O = 0 \\ \hline
+Tarif par châssis (ex. CLIENT Y, $-100$ par châssis) & Tarif du contrat & K $\times$ L \\ \hline
+Forfait (ex. CLIENT X, forfait de 10\,000 €) & M / K & Montant du forfait \\ \hline
+Contrat détaillé sur plusieurs lignes & Une sous-ligne par engagement (H = 0, O = $-$M) & Somme des sous-lignes \\
+\end{xltabular}
+
+\textbf{Totaux.} La ligne du numéro de compte porte les totaux E, F, G, H, M et O. La ligne Écart en bas porte l'écart E/F/G/H (doit être 0) et les sommes de K, M et O.
+
+\textbf{Commentaires.} L'outil reprend le commentaire du fichier M-1 de la même ligne et ajoute l'explication de l'écart quand O n'est pas nul.
+
+\fig{tableau_ar.png}{1}{Tableau du 28321 après validation : totaux sur la ligne du compte, contrôle pivot $\leftrightarrow$ tableau, K vérifié en vert, ligne Écart.}
+
+% =====================================================================
+\section{Règles particulières par compte}
+
+Les comptes non listés suivent les règles générales de la section précédente.
+
+\begin{xltabular}{\linewidth}{L{34mm} Y}
+\hrow \hd{Compte} & \hd{Règle appliquée par l'outil} \\
+\endhead
+\textbf{28305} BNS CUST & Groupements (section « HAULIERS GROUPS » du M-1 : GROUPEMENT A, B, C, D) : L fixe repris du M-1, K = H $\div$ L arrondi, petit delta d'arrondi en O. Clients (« Direct Customers ») : K = châssis réels, L = H / K arrondi à l'euro. CLIENT EXEMPLE toujours en GROUPEMENT B \\ \hline
+\textbf{28306} Bns Other & L = H / K sur toutes les lignes. GAMMA regroupé dans ALPHA. Le récapitulatif par concession du GL est recalculé (noms alignés pour les SUMIF / COUNTIF) \\ \hline
+\textbf{28308} & Forme du tableau de référence : la ligne DUMMY porte tous les châssis au tarif ; lignes de tarif du M-1 (tarif standard, tarif d'exception) avec H = 0, K = nombre de châssis, O = $-$M ; châssis hors tarif sur leur propre ligne \\ \hline
+\textbf{28313} Loss on R\&M Top-up \& General & K = tous les châssis de la ligne, L = H / K, O = 0. GAMMA regroupé dans ALPHA. ELECTRIQUE rangé par montant \\ \hline
+\textbf{28321} Lease support & Tous les groupes DEMO réunis sur une seule ligne DEMO \\ \hline
+\textbf{28324} Country specific sales action 2 & Deltas ligne par ligne : ligne forfait O = H $-$ forfait, sous-lignes d'engagement avec O = $-$M. Ligne à tarif : K = châssis réels, M = K $\times$ tarif \\ \hline
+\textbf{28330, 28335} & « Commitment on chassis invoiced » = châssis $\times$ taux de transformation (sous-lignes reprises du M-1) \\ \hline
+\textbf{28334} Local body work & K = tous les châssis ; petites lignes regroupées en « Other » \\ \hline
+\textbf{28338} Problem/Claim costs & Tous les châssis sur la ligne Dummy (E, F, G, H) ; engagements du M-1 en dessous avec H = 0, M = K $\times$ L, O = $-$M \\ \hline
+\textbf{28342} & GL non utilisé (règle « - » dans Paramètres) \\
+\end{xltabular}
+
+Une ligne dont le K était une formule dans le fichier M-1 (ex. « =G/L ») garde le même montant par châssis et prend K = châssis réels, M = K $\times$ L.
+
+% =====================================================================
+\section{Mise à jour des GL}
+
+L'outil produit pour chaque compte le GL prêt pour le mois suivant, en modifiant seulement l'onglet du mois. Tout le reste du fichier est gardé tel quel : autres onglets, formules, commentaires, mises en forme, liens externes. C'est ce qui évite le message Excel « fichier corrompu ».
+
+Ce qu'il change dans l'onglet du mois :
+\begin{itemize}
+  \item \textbf{Colonne du mois} (ex. 202611) : le solde de chaque châssis d'après le Master.
+  \item \textbf{Nouveaux châssis} : insérés en bas de la liste, avec la ligne choisie dans le pivot. Les propositions incertaines non confirmées sont marquées « To be checked » avec un indice.
+  \item \textbf{Formules, plages et récapitulatifs} : décalés et étendus pour inclure les nouvelles lignes (totaux, tableau débit / crédit, SUMIF et COUNTIF par concession, filtres, mises en forme conditionnelles).
+\end{itemize}
+
+Le GL peut être mis à jour dès le lancement, sans le fichier vierge et sans attendre la validation du pivot. Il vaut mieux le faire après avoir corrigé le pivot, pour que les nouveaux châssis soient bien rangés.
+
+\begin{cle}[Avant d'envoyer un GL]
+Vérifier dans le message de l'outil le nombre de nouveaux châssis ajoutés et la ligne « solde GL = Master ».
+\end{cle}
+
+\fig{maj_gl.png}{0.95}{Mise à jour du GL 28305 : contrôles de solde, mouvements du mois à saisir, nouveaux châssis à ajouter, téléchargement du GL mis à jour.}
+
+% =====================================================================
+\section{Contrôles automatiques}
+
+L'onglet Contrôles classe chaque contrôle en \ko{} (à corriger avant de recopier), \warn{} (à regarder) ou INFO.
+
+\begin{xltabular}{\linewidth}{L{14mm} Y L{24mm}}
+\hrow \hd{N°} & \hd{Contrôle} & \hd{Niveau} \\
+\endhead
+1 & Même période dans RVX5A, VD5A, EXP100, fichier vierge ; onglet du mois présent dans chaque GL & \ko \\ \hline
+2 & Totaux IMPORTS du RVX5A & \ko \\ \hline
+3 & Mouvements RVX5A = VD5A, par compte & \ko \\ \hline
+4 & Solde M-1 + mouvements = solde M & \ko \\ \hline
+5 & Onglet VD5A du fichier vierge = solde M & \ko \\ \hline
+6 & GL présent, identifié, avec sa colonne de groupe & \ko \\ \hline
+7 & Total pivot = Master = H du fichier vierge & \ko \\ \hline
+8 & Châssis à choisir, groupe vide dans le GL & \warn \\ \hline
+9 & Châssis en doublon dans le GL & \warn \\ \hline
+10, 11 & Châssis nouveau absent du Master ; EXP100 $\leftrightarrow$ VD5A & \warn \\ \hline
+12 & Code de mouvement inconnu (liste dans Paramètres) & \warn \\ \hline
+13 & Position débitrice & \warn \\ \hline
+15 & Lignes du tableau = totaux donnés (E, F, G, H) & \warn \\ \hline
+18 & Pivot pas encore validé & \warn \\ \hline
+23 & Suivi BNS OTHER : châssis payés encore provisionnés, absents du suivi, montant différent & \warn \\ \hline
+25 & Montant d'un châssis $\neq$ tarif de son groupement & \warn \\ \hline
+26, 27 & Nouveaux châssis à confirmer ; concession $\neq$ ligne du GL & \warn \\
+\end{xltabular}
+
+Chaque tableau Account Reconciliation affiche aussi, en haut, l'heure de son calcul et le contrôle pivot $\leftrightarrow$ tableau : même nombre de châssis et même montant. Sous chaque K, l'outil indique en vert le nombre de châssis réels quand K lui est égal, en rouge sinon.
+
+\fig{controles.png}{1}{Onglet « Contrôles et alertes » : niveau, compte, écart, explication et endroit où regarder.}
+\fig{statistiques.png}{1}{Onglet « Statistiques » : volumes par fichier, GL lus avec leur colonne de groupe, comptes liés.}
+\fig{imports.png}{1}{Onglet « IMPORTS » : rapport RVX5A brut et totaux, base des contrôles 2 et 3.}
+
+% =====================================================================
+\section{Partie 2 : contrôle d'une credit note}
+
+La partie 2 répond à une question : peut-on payer ce qui est demandé, par rapport à ce qui a été provisionné, sans payer deux fois le même support ? Elle contrôle seulement ; c'est la contrôleuse qui décide du paiement.
+
+\begin{xltabular}{\linewidth}{L{40mm} L{26mm} Y}
+\hrow \hd{Fichier} & \hd{Statut} & \hd{Sert à} \\
+\endhead
+Credit note (ex. OS26-06) & Obligatoire & Châssis, dealer, montant, commentaire ou justificatif \\ \hline
+Export BEMoD & Recommandé & Écriture générée avec la credit note, une ligne par dealer (28506, VA001) \\ \hline
+BNS OTHER (« BD BNS OTH ») & Recommandé & Toutes les demandes déjà faites, pour repérer un double paiement \\ \hline
+BNS CUST & Facultatif & Primes client des groupements et onglet ADH : associe chaque client à son adhérent \\
+\end{xltabular}
+
+On choisit ensuite le compte provisionné : 28306 BNS OTHER (payé via 28506), 28305 BNS CUST (via 28505), 28303 STA ou 28304 DTP. Si la partie 1 a été lancée, l'outil utilise aussi le Master et le GL.
+
+Contrôles effectués :
+\begin{itemize}
+  \item total du tableau = total annoncé dans la credit note ;
+  \item total de l'export BEMoD = total de la credit note, et montant par dealer identique ;
+  \item même montant à payer partout (credit note, Master, base, GL) ;
+  \item châssis déjà payés parmi ceux demandés (double paiement) ;
+  \item rapprochement des demandes entre la base et la comptabilité (GL) ;
+  \item association client $\leftrightarrow$ adhérent (groupement, actif à la date du camion).
+\end{itemize}
+
+Le résultat montre aussi la capacité à payer (provisions de fin de mois) et le détail châssis par châssis, exportables en Excel. Le « Mode test : demande déjà payée » sert à rejouer une demande passée.
+
+\fig{paiements.png}{0.9}{Écran de contrôle d'une credit note : fichiers à charger et compte provisionné.}
+
+% =====================================================================
+\section{Code : structure technique}
+
+Le code complet tient dans le fichier \texttt{Preparation\_FR\_DI\_Account\_Reconciliation.html} (environ 1,5 Mo, 4\,400 lignes) : HTML, styles et six blocs de script, sans dépendance externe. Le dossier de code source livré à côté reprend les trois scripts de l'outil en fichiers séparés pour la lecture.
+
+\begin{xltabular}{\linewidth}{L{18mm} L{28mm} L{16mm} Y}
+\hrow \hd{Bloc} & \hd{Fichier source} & \hd{Taille} & \hd{Rôle} \\
+\endhead
+Script 0 & bibliothèque & 950 ko & ExcelJS 4 (lecture et écriture des fichiers Excel) \\ \hline
+Script 1 & bibliothèque & 98 ko & JSZip 3.10 (lecture du ZIP RVX5A, modification directe des .xlsx) \\ \hline
+Config & \texttt{config.js} & 3 ko & Données propres à l'entreprise : correspondances clients / lignes, règles de rangement, tarifs (exemple fictif dans le dépôt) \\ \hline
+Script 2 & \texttt{engine.js} & 315 ko & Moteur de la partie 1, exposé en \texttt{window.FRDI} \\ \hline
+Script 3 & \texttt{paiements.js} & 74 ko & Moteur de la partie 2 (credit notes) \\ \hline
+Script 4 & \texttt{ui.js} & 70 ko & Interface : emplacements de fichiers, onglets, boutons, affichage \\
+\end{xltabular}
+
+\subsection{Sections du moteur (\texttt{engine.js})}
+\begin{enumerate}[itemsep=1pt]
+  \item RVX5A / P0010 : lecture du rapport, IMPORTS, période.
+  \item Fichier vierge : Master, Account Overview, blocs E/F/G/H par compte, YrMonth.
+  \item GL : onglet du mois, colonne de groupe, châssis et soldes.
+  \item VD5A : Excel ou TXT brut (en-têtes standard \texttt{VD5A\_STD} ajoutés).
+  \item EXP100 : camions facturés.
+  \item Pivots : \texttt{buildPivot}, propositions de rangement, règles \texttt{LINE\_RULES} et \texttt{LINE\_RENAME}, \texttt{debtorFix}, \texttt{amountGroup}, \texttt{regroup}.
+  \item Tableaux Account Reconciliation : \texttt{buildAR} ; engagements J/L/M/O (\texttt{applyCommitments}, \texttt{finish}) ; formes spéciales (\texttt{layout308}, \texttt{layoutDummyAll}) ; K = châssis réels (\texttt{realK}) ; calcul à la validation (\texttt{computeAR}).
+  \item Mise à jour du GL : \texttt{updateGL} et \texttt{patchXlsx} (modification de l'onglet du mois : insertion de lignes, décalage des formules, plages, commentaires) ; \texttt{repairXlsx} en secours.
+  \item Codes mouvement et orchestration : \texttt{run}, \texttt{runControls} (contrôles 1 à 28).
+  \item Statistiques.
+  \item Export Excel du classeur de préparation (\texttt{exportWorkbook}).
+\end{enumerate}
+
+\begin{cle}[Modifier une règle]
+Les données et règles propres à l'entreprise (\texttt{LINE\_RULES}, \texttt{LINE\_RENAME}, correspondances, tarifs) sont dans \texttt{config.js} : le dépôt public contient une version d'exemple avec des noms fictifs. Les règles de calcul des colonnes K, L, M, O sont dans \texttt{applyCommitments} et \texttt{realK} (section 7). Après une modification, rouvrir le fichier dans le navigateur et relancer un mois connu (ex. novembre 2026) pour comparer.
+\end{cle}
+
+\textbf{Paramètres enregistrés.} Les réglages de l'écran Paramètres (codes de mouvement, colonne de groupe par GL, table Type $\rightarrow$ famille de modèle) restent dans le navigateur de l'ordinateur et valent pour les mois suivants.
+
+\end{document}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Préparation FR DI Account Reconciliation</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Préparation FR DI Account Reconciliation</h1>
+  <div id="arBusy"><div class="box"><span class="spin"></span><b>Calcul de l'Account Reconciliation…</b><div id="arBusyTxt" class="muted" style="margin-top:6px"></div></div></div>
+  <span class="org">Finance &amp; Control</span>
+  <div class="right"><label for="who">Contrôleuse</label><input id="who" type="text" placeholder="Votre nom (validations)"></div>
+</header>
+<div class="layout">
+<aside>
+  <nav id="nav">
+    <button class="step on" data-t="files"><span class="num">1</span><span><b>Fichiers</b><small>RVX5A, VD5A, EXP100, fichier vierge, dossier GL</small></span></button>
+    <button class="step" data-t="pivots" disabled><span class="num">2</span><span><b>Pivots par compte <span id="pvBadge"></span></b><small>Master × GL, validés un par un</small></span></button>
+    <button class="step" data-t="imports" disabled><span class="num">3</span><span><b>IMPORTS</b><small>Mouvements du mois, utilisés pour l'Account Reconciliation</small></span></button>
+    <button class="step" data-t="controls" disabled><span class="num">4</span><span><b>Contrôles et alertes <span id="ctBadge"></span></b><small>KO, WARNING, INFO, OK</small></span></button>
+    <button class="step" data-t="stats" disabled><span class="num">5</span><span><b>Statistiques</b><small>Volumes, comptes liés, codes</small></span></button>
+    <button class="step" data-t="ar" disabled><span class="num">6</span><span><b>Account Reconciliation</b><small>Tableaux à recopier, en K€</small></span></button>
+    <button class="step" data-t="pay"><span class="num">7</span><span><b>Paiements</b><small>Partie 2 : contrôle d'une credit note</small></span></button>
+    <button class="step params" data-t="params"><span class="num">⚙</span><span><b>Paramètres</b><small>Codes mouvement, colonnes reconnues</small></span></button>
+  </nav>
+  <div class="note">Tous les calculs se font sur ce poste. Aucun fichier n'est envoyé, rien n'est écrit dans le fichier vierge.</div>
+</aside>
+<main>
+<section id="t-files">
+  <div class="panel">
+  <h2>Fichiers du mois</h2>
+  <p class="lead">Les fichiers reçus du siège et le dossier GL. Glissez chaque fichier dans son emplacement, ou cliquez pour le choisir.</p>
+  <div class="slots">
+    <div class="slot" data-k="rvx5a"><span class="tag">obligatoire</span><svg viewBox="0 0 44 56" fill="none"><path class="doc" d="M2 2h28l12 12v40H2z" stroke="#14305C" stroke-width="2.2" stroke-linejoin="round"/><path class="doc" d="M30 2v12h12" stroke="#14305C" stroke-width="2.2" stroke-linejoin="round"/><path class="doc" d="M10 26h24M10 33h24M10 40h24" stroke="#14305C" stroke-width="2.2"/></svg><h4>RVX5A</h4><p>Archive ZIP du rapport mainframe (ou le fichier .P0010 seul)</p><input type="file" accept=".zip,.ZIP,.P0010,.p0010,.txt,.TXT"><div class="got"></div></div>
+    <div class="slot" data-k="vd5a"><span class="tag">obligatoire</span><svg viewBox="0 0 44 56" fill="none"><path class="doc" d="M2 2h28l12 12v40H2z" stroke="#14305C" stroke-width="2.2" stroke-linejoin="round"/><path class="doc" d="M30 2v12h12" stroke="#14305C" stroke-width="2.2" stroke-linejoin="round"/><path class="doc" d="M10 26h24M10 33h24M10 40h24" stroke="#14305C" stroke-width="2.2"/></svg><h4>VD5A</h4><p>Mouvements du mois châssis par châssis (Excel ou .txt séparé par des virgules)</p><input type="file"><div class="got"></div></div>
+    <div class="slot" data-k="exp100"><span class="tag">obligatoire</span><svg viewBox="0 0 44 56" fill="none"><path class="doc" d="M2 2h28l12 12v40H2z" stroke="#14305C" stroke-width="2.2" stroke-linejoin="round"/><path class="doc" d="M30 2v12h12" stroke="#14305C" stroke-width="2.2" stroke-linejoin="round"/><path class="doc" d="M10 26h24M10 33h24M10 40h24" stroke="#14305C" stroke-width="2.2"/></svg><h4>EXP100</h4><p>Export View INVOICED : camions facturés dans le mois</p><input type="file" accept=".xlsx"><div class="got"></div></div>
+    <div class="slot" data-k="vierge"><span class="tag">facultatif</span><svg viewBox="0 0 44 56" fill="none"><path class="doc" d="M2 2h28l12 12v40H2z" stroke="#14305C" stroke-width="2.2" stroke-linejoin="round"/><path class="doc" d="M30 2v12h12" stroke="#14305C" stroke-width="2.2" stroke-linejoin="round"/><path class="doc" d="M10 26h24M10 33h24M10 40h24" stroke="#14305C" stroke-width="2.2"/></svg><h4>Fichier vierge</h4><p>AAMM FR DI Account Reconciliation du mois (Master, Account Overview, VD5A). Sans lui, l'outil part du GL + VD5A (Master provisoire) : mise à jour des GL possible avant sa réception, tableau AR définitif à la relance.</p><input type="file" accept=".xlsx,.xlsm"><div class="got"></div></div>
+    <div class="slot" data-k="gls"><span class="tag">obligatoire</span><svg viewBox="0 0 56 56" style="width:56px"><path class="doc" d="M3 12h18l5 6h27v32H3z" stroke="#14305C" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path class="doc" d="M3 24h50" stroke="#14305C" stroke-width="2.2"/></svg><h4>Dossier GL</h4><p>Le dossier qui contient tous les GL 283xx BS Chassis</p><input type="file" webkitdirectory directory multiple><div class="got"></div></div>
+      <div class="slot" data-k="prevAR"><span class="tag">facultatif</span><svg viewBox="0 0 44 56" fill="none"><path class="doc" d="M2 2h28l12 12v40H2z" stroke="#14305C" stroke-width="2.2" stroke-linejoin="round"/><path class="doc" d="M30 2v12h12" stroke="#14305C" stroke-width="2.2" stroke-linejoin="round"/><path class="doc" d="M10 26h24M10 33h24M10 40h24" stroke="#14305C" stroke-width="2.2"/></svg><h4>Réconciliation M-1</h4><p>Fichier Account Reconciliation rempli du mois précédent : sert à reprendre les conditions de contrat (colonne J)</p><input type="file" accept=".xlsx,.xlsm"><div class="got"></div></div>
+      <div class="slot" data-k="bnsOther"><span class="tag">facultatif</span><svg viewBox="0 0 44 56" fill="none"><path class="doc" d="M2 2h28l12 12v40H2z" stroke="#14305C" stroke-width="2.2" stroke-linejoin="round"/><path class="doc" d="M30 2v12h12" stroke="#14305C" stroke-width="2.2" stroke-linejoin="round"/><path class="doc" d="M10 26h24M10 33h24M10 40h24" stroke="#14305C" stroke-width="2.2"/></svg><h4>Suivi BNS OTHER</h4><p>Fichier BNS OTHER (.xlsm, onglet « BD BNS OTH ») : concession officielle, montant et statut de paiement de chaque châssis du 28306</p><input type="file" accept=".xlsx,.xlsm"><div class="got"></div></div>
+</div>
+  <div class="bar"><button class="btn" id="go">Lancer la préparation</button><span id="busy"></span></div>
+  <div id="runMsg"></div>
+  </div>
+  <div id="summary"></div>
+</section>
+<section id="t-pivots" class="hidden"></section>
+<section id="t-controls" class="hidden"></section>
+<section id="t-stats" class="hidden"></section>
+<section id="t-ar" class="hidden"></section>
+<section id="t-imports" class="hidden"></section>
+<section id="t-pay" class="hidden">
+  <div class="panel">
+  <h2>Contrôle d'une credit note</h2>
+  <p class="lead">Pouvons-nous payer ce qui est demandé, par rapport à ce qui a été provisionné, sans payer deux fois le même support ? L'outil contrôle, il ne paye rien : c'est la contrôleuse qui valide.</p>
+  <div id="payPart1"></div>
+  <div class="slots">
+    <div class="slot" data-k="pay_cn"><span class="tag">obligatoire</span><svg viewBox="0 0 44 56" fill="none"><path class="doc" d="M2 2h28l12 12v40H2z" stroke="#14305C" stroke-width="2.2" stroke-linejoin="round"/><path class="doc" d="M30 2v12h12" stroke="#14305C" stroke-width="2.2" stroke-linejoin="round"/><path class="doc" d="M10 26h24M10 33h24M10 40h24" stroke="#14305C" stroke-width="2.2"/></svg><h4>Credit note</h4><p>Demande de paiement (ex. OS26-06) : châssis, dealer, montant, commentaire / justificatif, FRM</p><input type="file" accept=".xlsx,.xlsm"><div class="got"></div></div>
+    <div class="slot" data-k="pay_bemod"><span class="tag">recommandé</span><svg viewBox="0 0 44 56" fill="none"><path class="doc" d="M2 2h28l12 12v40H2z" stroke="#14305C" stroke-width="2.2" stroke-linejoin="round"/><path class="doc" d="M30 2v12h12" stroke="#14305C" stroke-width="2.2" stroke-linejoin="round"/><path class="doc" d="M10 26h24M10 33h24M10 40h24" stroke="#14305C" stroke-width="2.2"/></svg><h4>Export BEMoD</h4><p>Écriture générée avec la credit note : une ligne par dealer (28506, VA001)</p><input type="file" accept=".xlsx,.xlsm,.xls"><div class="got"></div></div>
+    <div class="slot" data-k="pay_other"><span class="tag">recommandé</span><svg viewBox="0 0 44 56" fill="none"><path class="doc" d="M2 2h28l12 12v40H2z" stroke="#14305C" stroke-width="2.2" stroke-linejoin="round"/><path class="doc" d="M30 2v12h12" stroke="#14305C" stroke-width="2.2" stroke-linejoin="round"/><path class="doc" d="M10 26h24M10 33h24M10 40h24" stroke="#14305C" stroke-width="2.2"/></svg><h4>BNS OTHER</h4><p>Onglet « BD BNS OTH » : toutes les demandes déjà faites, pour repérer un double paiement</p><input type="file" accept=".xlsx,.xlsm"><div class="got"></div></div>
+    <div class="slot" data-k="pay_cust"><span class="tag">facultatif</span><svg viewBox="0 0 44 56" fill="none"><path class="doc" d="M2 2h28l12 12v40H2z" stroke="#14305C" stroke-width="2.2" stroke-linejoin="round"/><path class="doc" d="M30 2v12h12" stroke="#14305C" stroke-width="2.2" stroke-linejoin="round"/><path class="doc" d="M10 26h24M10 33h24M10 40h24" stroke="#14305C" stroke-width="2.2"/></svg><h4>BNS CUST</h4><p>Primes client des groupements et onglet ADH : sert à associer chaque client à son adhérent (nom / SIRET, groupement, actif à la date du camion)</p><input type="file" accept=".xlsx,.xlsm"><div class="got"></div></div>
+  </div>
+  <div class="bar"><label for="payAcc" class="muted">Compte provisionné</label>
+    <select id="payAcc"><option value="28306">28306 – BNS OTHER (payé via 28506)</option><option value="28305">28305 – BNS CUST (payé via 28505)</option><option value="28303">28303 – STA (Short Term Actions)</option><option value="28304">28304 – DTP (Dealer Target Program)</option></select> <label class="muted" style="margin-left:14px" title="Pour rejouer une demande déjà payée (ex. OS26-06) : son propre statut « Payé » est ignoré, les paiements dans les AUTRES demandes restent contrôlés."><input type="checkbox" id="payReplay"> Mode test : demande déjà payée</label>
+    <button class="btn" id="payGo">Contrôler la credit note</button><span id="payBusy"></span></div>
+  <div id="payMsg"></div>
+  </div>
+  <div id="payRes"></div>
+</section>
+<section id="t-params" class="hidden">
+  <div class="panel">
+  <h2>Paramètres</h2>
+  <h3>Codes de mouvement connus (contrôle 12)</h3>
+  <p class="muted">Un code par ligne. <code>aa</code> et <code>mm</code> = deux chiffres (année, mois). Une <code>*</code> finale = « commence par ». Liste à compléter avec la contrôleuse.</p>
+  <textarea id="codes" rows="13"></textarea>
+  <div class="bar"><button class="btn small" id="saveCodes">Enregistrer la liste</button><button class="btn small ghost" id="resetCodes">Revenir à la liste par défaut</button><span id="codesMsg" class="muted"></span></div>
+  <h3>Colonne de groupe par GL</h3>
+  <p class="muted">Pour un GL qui n'a ni « Account Reconciliation » ni « DEALER » : une ligne par compte, <code>compte = titre exact de la colonne</code>. Pour un GL sans détail par châssis : <code>compte = * nom de la ligne</code> (tous les châssis sur une seule ligne, DUMMY à part). Pour ne pas utiliser un GL : <code>compte = -</code>. Réglé une fois, valable tous les mois.</p>
+  <textarea id="glRules" rows="6"></textarea>
+  <div class="bar"><button class="btn small" id="saveRules">Enregistrer les règles</button><span id="rulesMsg" class="muted"></span></div>
+  <h3>Type du Master → famille de modèle</h3>
+  <p class="muted">Pour les contrats à tarif par famille (XF, XG, CF, XD, LF, XB…). Une ligne par début de code Type : <code>FTD8480 = XF</code>. Le début le plus long l'emporte. À remplir avec la table de correspondance de la contrôleuse.</p>
+  <textarea id="famMap" rows="6"></textarea>
+  <div class="bar"><button class="btn small" id="saveFam">Enregistrer la table</button><span id="famMsg" class="muted"></span></div>
+  <h3>Ce que le programme a reconnu dans les fichiers</h3>
+  <div id="detected" class="muted">Lancez une préparation pour voir les colonnes détectées.</div>
+  </div>
+</section>
+</main>
+</div>
+
+<script src="exceljs.min.js"></script>
+<script src="jszip.min.js"></script>
+<script src="config.js"></script>
+<script src="engine.js"></script>
+<script src="paiements.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
