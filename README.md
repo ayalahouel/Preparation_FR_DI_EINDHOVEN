@@ -191,4 +191,4 @@ Sa source LaTeX est `main.tex` (à ouvrir dans Overleaf avec les captures .png).
 
 ---
 
-**Auteur :** Eya Lahouel – EFREI Paris, 2026
+**Auteur :** Eya Lahouel – EFREI Paris, PACCAR 2026
